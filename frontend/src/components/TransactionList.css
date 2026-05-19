@@ -1,0 +1,146 @@
+.transaction-list {
+  margin-top: 30px;
+}
+
+.transaction-list h2 {
+  color: white;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.transactions {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.transaction-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.transaction-card:hover {
+  transform: translateX(5px);
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+}
+
+.transaction-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex: 1;
+}
+
+.transaction-icon {
+  font-size: 32px;
+}
+
+.transaction-info h3 {
+  margin: 0 0 5px 0;
+  color: #333;
+  font-size: 16px;
+}
+
+.transaction-date {
+  margin: 0;
+  color: #999;
+  font-size: 13px;
+}
+
+.transaction-details {
+  text-align: right;
+  margin-right: 40px;
+}
+
+.transaction-amount {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.transaction-amount.deposit {
+  color: #28a745;
+}
+
+.transaction-amount.withdrawal {
+  color: #dc3545;
+}
+
+.transaction-amount.transfer {
+  color: #007bff;
+}
+
+.transaction-meta {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.transaction-type {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.transaction-type.deposit {
+  background: #d4edda;
+  color: #155724;
+}
+
+.transaction-type.withdrawal {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.transaction-type.transfer {
+  background: #d1ecf1;
+  color: #0c5460;
+}
+
+.transaction-currency {
+  padding: 3px 10px;
+  background: #e9ecef;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #495057;
+}
+
+.btn-delete {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+  padding: 5px;
+}
+
+.btn-delete:hover {
+  opacity: 1;
+}
+
+.no-transactions {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.no-transactions p {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.no-transactions .subtitle {
+  font-size: 16px;
+  color: #666;
+}
