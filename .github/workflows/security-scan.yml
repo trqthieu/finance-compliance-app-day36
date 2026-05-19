@@ -1,0 +1,39 @@
+name: Security Compliance
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Dependency audit
+        run: npm audit --audit-level=high
+
+      - name: SAST scan
+        run: |
+          npm install -g snyk
+          snyk test --severity-threshold=high
+
+      - name: Container scan
+        run: |
+          docker build -t app:scan .
+          docker scan app:scan
+
+      - name: Generate compliance report
+        if: always()
+        run: |
+          echo "Scan Date: $(date)" > compliance-report.txt
+          echo "Branch: ${{ github.ref }}" >> compliance-report.txt
+          echo "Commit: ${{ github.sha }}" >> compliance-report.txt
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: compliance-report
+          path: compliance-report.txt
+          retention-days: 365 # Keep for 1 year
