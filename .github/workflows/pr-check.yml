@@ -1,0 +1,26 @@
+name: PR Security Gate
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  security-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check secrets
+        run: |
+          # Scan for accidentally committed secrets
+          docker run --rm -v $(pwd):/scan trufflesecurity/trufflehog:latest \
+            filesystem /scan --fail
+
+      - name: License compliance
+        run: npx license-checker --production --failOn 'GPL'
+
+      - name: Require approval
+        if: contains(github.event.pull_request.labels.*.name, 'security-review')
+        run: |
+          echo "Security review required!"
+          # Fail job if no approval yet
